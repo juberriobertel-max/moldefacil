@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Scissors, ShieldCheck, Users, Wrench } from "lucide-react";
+import { BookOpen, FileText, Scissors, ShieldCheck, Users, Wrench } from "lucide-react";
 
 interface SiteHeaderProps {
   rightSlot?: React.ReactNode;
@@ -16,6 +16,13 @@ const NAV_ITEMS = [
     shortLabel: "Generador",
     icon: Scissors,
     match: (pathname: string) => pathname === "/",
+  },
+  {
+    href: "/molde",
+    label: "Moldes PDF",
+    shortLabel: "Moldes PDF",
+    icon: FileText,
+    match: (pathname: string) => pathname === "/molde" || pathname.startsWith("/molde/"),
   },
   {
     href: "/comunidad",
