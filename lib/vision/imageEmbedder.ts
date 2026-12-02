@@ -1,10 +1,4 @@
-import {
-  AutoProcessor,
-  CLIPVisionModelWithProjection,
-  env,
-  RawImage,
-  SiglipVisionModel,
-} from "@huggingface/transformers";
+import type { RawImage } from "@huggingface/transformers";
 
 export type EmbedderDevice = "cpu" | "wasm" | "webgpu";
 
@@ -58,11 +52,21 @@ export async function cargarEmbedderImagen(
   if (existente) return existente;
 
   const promesa = (async (): Promise<LoadedImageEmbedder> => {
+    const {
+      AutoProcessor,
+      CLIPVisionModelWithProjection,
+      env,
+      SiglipVisionModel,
+    } = await import("@huggingface/transformers");
     const enNode = esEntornoNode();
     env.allowLocalModels = false;
     env.allowRemoteModels = true;
     env.useBrowserCache = !enNode;
     env.useWasmCache = true;
+    if (!enNode && env.backends?.onnx?.wasm) {
+      env.backends.onnx.wasm.wasmPaths =
+        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/";
+    }
 
     const kind: "siglip" | "clip" = modelId.toLowerCase().includes("siglip")
       ? "siglip"

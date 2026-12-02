@@ -1,4 +1,4 @@
-import { env, pipeline, RawImage } from "@huggingface/transformers";
+import type { RawImage } from "@huggingface/transformers";
 import {
   CATEGORY_PROMPT_GROUP,
   DEFAULT_HYPOTHESIS_TEMPLATE,
@@ -61,6 +61,17 @@ interface LoadedEngine {
   runner: ZeroShotRunner;
   modelId: string;
   backend: "webgpu" | "wasm" | "cpu";
+}
+
+let cachedTransformersPromise: Promise<
+  typeof import("@huggingface/transformers")
+> | null = null;
+
+function loadTransformers() {
+  if (!cachedTransformersPromise) {
+    cachedTransformersPromise = import("@huggingface/transformers");
+  }
+  return cachedTransformersPromise;
 }
 
 function esEntornoNode(): boolean {
@@ -179,7 +190,7 @@ export async function extraerVectorDeRecorte(
     ? preferredModelId
     : engine.modelId;
   const embedder = await cargarEmbedderImagen(targetModel, engine.backend);
-  const vec = await calcularEmbeddingImagen(embedder, toRawImageRgb(crop));
+  const vec = await calcularEmbeddingImagen(embedder, await toRawImageRgb(crop));
   return {
     modelId: targetModel,
     dim: vec.length,
@@ -210,6 +221,7 @@ async function intentarCargarModelo(
   device: "webgpu" | "wasm" | "cpu",
   onProgress?: (percent: number, stepLabel: string, modelId?: string) => void
 ): Promise<LoadedEngine> {
+  const { pipeline } = await loadTransformers();
   const clf = await pipeline("zero-shot-image-classification", modelId, {
     dtype: "q8",
     device,
@@ -241,6 +253,7 @@ export async function obtenerMotorVision(
 ): Promise<LoadedEngine> {
   if (!cachedEnginePromise) {
     cachedEnginePromise = (async () => {
+      const { env } = await loadTransformers();
       const enNode = esEntornoNode();
       env.allowLocalModels = false;
       env.allowRemoteModels = true;
@@ -291,7 +304,8 @@ export async function obtenerMotorVision(
   return cachedEnginePromise;
 }
 
-function toRawImageRgb(crop: CropRawInput): RawImage {
+async function toRawImageRgb(crop: CropRawInput): Promise<RawImage> {
+  const { RawImage } = await loadTransformers();
   const bytes =
     crop.rgba instanceof Uint8ClampedArray
       ? crop.rgba
@@ -317,10 +331,10 @@ export async function ejecutarInferenciaEnCascada(
   const { runner, modelId, backend } = engine;
   const opts = { hypothesis_template: DEFAULT_HYPOTHESIS_TEMPLATE };
 
-  const imgFull = toRawImageRgb(crops.full);
-  const imgNeckline = toRawImageRgb(crops.neckline);
-  const imgSleeves = toRawImageRgb(crops.sleeves);
-  const imgWaistLower = toRawImageRgb(crops.waistLower);
+  const imgFull = await toRawImageRgb(crops.full);
+  const imgNeckline = await toRawImageRgb(crops.neckline);
+  const imgSleeves = await toRawImageRgb(crops.sleeves);
+  const imgWaistLower = await toRawImageRgb(crops.waistLower);
 
   // 1. Verificar validez de prenda textil sobre imagen completa limpia
   onProgress?.(28, "Verificando prenda textil...", modelId);
@@ -523,7 +537,7 @@ export async function ejecutarInferenciaEnCascada(
             if (!qVec) {
               qVec = await calcularEmbeddingImagen(
                 embedder,
-                toRawImageRgb(crops[cropKey])
+                await toRawImageRgb(crops[cropKey])
               );
               cropVecCache.set(cropKey, qVec);
             }
