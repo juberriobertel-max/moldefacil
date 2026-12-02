@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <Script
         id="adsterra-social-bar"
         data-cfasync="false"
-        src="https://bauval.org/14/40488b3ae38e0af7633586644e46d32b"
+        src="https://bauval.org/14/ccd4ff8f26ce1e8b75910f2b66277cb2"
         strategy="afterInteractive"
       />
     </html>
