@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import Script from "next/script";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -64,6 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/comunidad/normas">Normas de la comunidad</Link>
           </nav>
         </footer>
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: "04d00b678a3243f2a4ce51594ad444ad" })}
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
