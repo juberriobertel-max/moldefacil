@@ -56,6 +56,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF8F5] text-slate-800 text-base">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var h=location.hash||"";var m=h.match(/(?:^|[#&])mf_migrate=([A-Za-z0-9_-]+)/);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var bytes=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});var data=JSON.parse(new TextDecoder().decode(bytes));var allowed=["moldefacil_perfiles_medidas","moldefacil_pedidos_taller","moldefacil_ultimo_patron"];if(data&&typeof data==="object"){allowed.forEach(function(k){if(localStorage.getItem(k)===null&&typeof data[k]==="string"){localStorage.setItem(k,data[k]);}});}var clean=h.replace(/(?:^|[#&])mf_migrate=[A-Za-z0-9_-]+/,"").replace(/^&/,"#");history.replaceState(null,"",location.pathname+location.search+(clean==="#"?"":clean));}catch(e){}})();`,
+          }}
+        />
         {children}
         <footer className="border-t border-slate-200 py-5 px-4 text-center text-sm text-slate-600">
           <nav aria-label="Información del sitio" className="flex flex-wrap justify-center gap-4">
@@ -67,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: "04d00b678a3243f2a4ce51594ad444ad" })}
+          data-cf-beacon={JSON.stringify({ token: "87020ef11e954ae3bd7d23a8d24d49aa" })}
           strategy="afterInteractive"
         />
       </body>
