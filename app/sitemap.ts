@@ -2,11 +2,8 @@ import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/blogPosts";
 import { PERFILES_DEMO } from "@/lib/community/demoSeed";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://moldefacil-tawny.vercel.app");
+import { siteUrl as BASE_URL } from "@/lib/site-url";
+import { moldes } from "@/lib/moldes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -62,5 +59,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticPages, ...blogEntries, ...modistaEntries];
+  const moldesEntries = moldes.map(({ slug }) => ({
+    url: `${BASE_URL}/molde/${slug}`,
+  }));
+  return [
+    ...staticPages,
+    ...blogEntries,
+    ...modistaEntries,
+    ...["/molde", "/privacidad", "/terminos"].map((path) => ({ url: BASE_URL + path })),
+    ...moldesEntries,
+  ];
 }

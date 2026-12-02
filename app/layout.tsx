@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
+import Link from "next/link";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,14 +13,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,13 +56,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#FAF8F5] text-slate-800 text-base">
         {children}
+        <footer className="border-t border-slate-200 py-5 px-4 text-center text-sm text-slate-600">
+          <nav aria-label="Información del sitio" className="flex flex-wrap justify-center gap-4">
+            <Link href="/molde">Moldes PDF</Link>
+            <Link href="/privacidad">Privacidad</Link>
+            <Link href="/terminos">Términos de uso</Link>
+            <Link href="/comunidad/normas">Normas de la comunidad</Link>
+          </nav>
+        </footer>
       </body>
-      <Script
-        id="adsterra-social-bar"
-        data-cfasync="false"
-        src="https://bauval.org/14/40488b3ae38e0af7633586644e46d32b"
-        strategy="afterInteractive"
-      />
     </html>
   );
 }
