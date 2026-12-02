@@ -75,6 +75,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           data-cf-beacon={JSON.stringify({ token: "87020ef11e954ae3bd7d23a8d24d49aa" })}
           strategy="afterInteractive"
         />
+        <Script
+          id="adsterra-social-bar"
+          data-cfasync="false"
+          src="https://bauval.org/14/ccd4ff8f26ce1e8b75910f2b66277cb2"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

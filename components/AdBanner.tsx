@@ -23,21 +23,21 @@ interface AdsterraUnitConfig {
 }
 
 const ADSTERRA_728X90: AdsterraUnitConfig = {
-  key: "569b1ab7d716009020b4a7eb7ddcb905",
+  key: "74c693a37e01944ab84192cbdfd5b0c7",
   width: 728,
   height: 90,
   containerClass: "w-full max-w-[752px] mx-auto p-2.5",
 };
 
 const ADSTERRA_320X50: AdsterraUnitConfig = {
-  key: "0fd4d8a023c84ccea8217c24b03449b5",
+  key: "af9cae77c478a1bb03d230a99fca65ad",
   width: 320,
   height: 50,
   containerClass: "w-full max-w-[336px] mx-auto py-1.5 px-0 sm:px-2",
 };
 
 const ADSTERRA_300X250: AdsterraUnitConfig = {
-  key: "935987eeb79ab07c6e97e35002fb794d",
+  key: "d0db88b351cc6baaf8d8a50745425456",
   width: 300,
   height: 250,
   containerClass: "w-full max-w-[324px] mx-auto p-1.5 sm:p-2.5",
@@ -145,6 +145,7 @@ export default function AdBanner({
 
           const script = document.createElement("script");
           script.async = true;
+          script.setAttribute("data-cfasync", "false");
           script.src = `https://bauval.org/22/${unit.key}`;
 
           let finished = false;
