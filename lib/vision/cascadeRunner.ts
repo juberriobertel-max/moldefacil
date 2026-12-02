@@ -246,6 +246,10 @@ export async function obtenerMotorVision(
       env.allowRemoteModels = true;
       env.useBrowserCache = !enNode;
       env.useWasmCache = true;
+      if (!enNode && env.backends?.onnx?.wasm) {
+        env.backends.onnx.wasm.wasmPaths =
+          "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/";
+      }
 
       const soportaWebGpu = enNode ? false : await detectarSoporteWebGPU();
       const modelos = [
