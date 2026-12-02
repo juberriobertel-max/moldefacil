@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "mkdir -p vercel-output && cp migrate-redirect.html vercel-output/migrate-redirect.html",
+  "outputDirectory": "vercel-output",
+  "redirects": [
+    {
+      "source": "/robots.txt",
+      "destination": "https://molde-facil.pages.dev/robots.txt",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://molde-facil.pages.dev/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://molde-facil.pages.dev/api/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!migrate-redirect\\.html$).*)",
+      "destination": "/migrate-redirect.html"
+    }
+  ]
+}
